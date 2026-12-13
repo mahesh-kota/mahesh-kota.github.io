@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kota Mahesh Rao — Data Science Portfolio</title>
+<title>Kota Mahesh Rao — Data Science &amp; AI Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Kota Mahesh Rao — B.Tech Data Science student building deterministic AI agent skills on Agensi, NLP misinformation detectors, and predictive analytics pipelines.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -26,6 +27,7 @@ nav { position: fixed; top: 0; width: 100%; background: rgba(250,249,246,0.95); 
 .nav-links { display: flex; gap: 2rem; list-style: none; }
 .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 400; transition: color 0.2s; }
 .nav-links a:hover { color: var(--accent); }
+.nav-toggle { display: none; background: none; border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--ink); cursor: pointer; }
 
 /* HERO */
 .hero { max-width: 900px; margin: 0 auto; padding: 8rem 2rem 5rem; display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: start; }
@@ -34,11 +36,11 @@ nav { position: fixed; top: 0; width: 100%; background: rgba(250,249,246,0.95); 
 .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 3.8rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 1.5rem; }
 .hero-name span { color: var(--accent); }
 .hero-bio { font-size: 16px; color: var(--muted); max-width: 480px; margin-bottom: 2rem; line-height: 1.8; }
-.hero-stats { display: flex; gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+.hero-stats { display: flex; gap: 2.25rem; padding-top: 2rem; border-top: 1px solid var(--rule); flex-wrap: wrap; }
 .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--ink); line-height: 1; }
 .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
 .hero-right { padding-top: 6rem; }
-.status-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem; min-width: 200px; }
+.status-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem; min-width: 220px; background: #ffffff; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; margin-right: 6px; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
 .status-text { font-size: 12px; color: var(--muted); }
@@ -66,17 +68,23 @@ nav { position: fixed; top: 0; width: 100%; background: rgba(250,249,246,0.95); 
 
 /* PROJECTS */
 .projects-section { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
-.project-card { border: 1px solid var(--rule); border-radius: 4px; padding: 2rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; transition: border-color 0.2s, box-shadow 0.2s; }
+.project-card { border: 1px solid var(--rule); border-radius: 4px; padding: 2rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; background: #ffffff; transition: border-color 0.2s, box-shadow 0.2s; }
 .project-card:hover { border-color: var(--accent); box-shadow: 0 4px 20px rgba(26,71,42,0.08); }
+.project-card.featured-suite { border-left: 3px solid var(--accent); }
 .project-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--gold); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
 .project-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
-.project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; max-width: 480px; }
+.project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; max-width: 520px; }
+.suite-list { list-style: none; margin: 0.75rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; max-width: 520px; }
+.suite-list li { font-size: 13px; color: var(--ink); padding-left: 1rem; position: relative; line-height: 1.55; }
+.suite-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-family: 'DM Mono', monospace; font-size: 11px; }
+.suite-list strong { font-weight: 500; color: var(--accent); }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag { font-family: 'DM Mono', monospace; font-size: 11px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 2px; color: var(--muted); }
+.tag { font-family: 'DM Mono', monospace; font-size: 11px; padding: 4px 10px; border: 1px solid var(--rule); border-radius: 2px; color: var(--muted); background: var(--paper); }
 .project-metric { text-align: right; }
 .metric-val { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--accent); line-height: 1; }
 .metric-label { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
-.project-link { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 1rem; border-bottom: 1px solid var(--accent-light); padding-bottom: 2px; transition: border-color 0.2s; }
+.project-links-row { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; }
+.project-link { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; border-bottom: 1px solid var(--accent-light); padding-bottom: 2px; transition: border-color 0.2s; }
 .project-link:hover { border-color: var(--accent); }
 
 /* SKILLS */
@@ -108,7 +116,7 @@ nav { position: fixed; top: 0; width: 100%; background: rgba(250,249,246,0.95); 
 /* CERTS */
 .certs-section { max-width: 900px; margin: 0 auto; padding: 0 2rem 4rem; }
 .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-.cert-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; }
+.cert-card { border: 1px solid var(--rule); border-radius: 4px; padding: 1.25rem; display: flex; gap: 1rem; align-items: flex-start; background: #ffffff; }
 .cert-icon { width: 36px; height: 36px; background: var(--accent-light); border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
 .cert-name { font-size: 13px; font-weight: 500; color: var(--ink); line-height: 1.4; }
 .cert-issuer { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); margin-top: 4px; }
@@ -118,7 +126,7 @@ nav { position: fixed; top: 0; width: 100%; background: rgba(250,249,246,0.95); 
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
 .contact-sub { font-size: 15px; color: var(--muted); line-height: 1.8; }
 .contact-links { display: flex; flex-direction: column; gap: 1rem; padding-top: 1rem; }
-.contact-link { display: flex; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color 0.2s; }
+.contact-link { display: flex; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--rule); border-radius: 4px; text-decoration: none; color: var(--ink); background: #ffffff; transition: border-color 0.2s; }
 .contact-link:hover { border-color: var(--accent); }
 .contact-link-icon { font-size: 18px; }
 .contact-link-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; }
@@ -139,7 +147,9 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
   .exp-card, .edu-card { grid-template-columns: 1fr; gap: 0.5rem; }
   .project-card { grid-template-columns: 1fr; }
   .project-metric { text-align: left; }
-  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: var(--paper); border-bottom: 1px solid var(--rule); flex-direction: column; padding: 1rem 2rem; gap: 1rem; }
+  .nav-links.open { display: flex; }
 }
 </style>
 </head>
@@ -149,7 +159,8 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
 <nav>
   <div class="nav-inner">
     <a href="#" class="nav-logo">Kota Mahesh Rao</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">MENU</button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -162,17 +173,17 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
 <!-- HERO -->
 <section class="hero">
   <div>
-    <div class="hero-tag">Data Science Portfolio</div>
+    <div class="hero-tag">Data Science &amp; AI Engineering Portfolio</div>
     <h1 class="hero-name">Kota<br><span>Mahesh Rao</span></h1>
-    <p class="hero-bio">B.Tech Data Science student specializing in Natural Language Processing (NLP), predictive modeling, and operational time-series anomaly detection.</p>
+    <p class="hero-bio">B.Tech Data Science student building deterministic AI agent analytics skills, Transformer NLP systems, and operational time-series anomaly detection pipelines.</p>
     <div class="hero-stats">
       <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Projects</div>
+        <div class="stat-num">5</div>
+        <div class="stat-label">Featured Projects</div>
       </div>
       <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Certifications</div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Agensi AI Skills</div>
       </div>
       <div class="stat">
         <div class="stat-num">8.29</div>
@@ -182,12 +193,13 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
   </div>
   <div class="hero-right">
     <div class="status-card">
-      <div><span class="status-dot"></span><span class="status-text">Available for internships</span></div>
+      <div><span class="status-dot"></span><span class="status-text">Available for internships &amp; roles</span></div>
       <div class="status-label">HYD / BLR / Vijayawada</div>
       <div class="hero-links">
         <a href="mailto:maheshrao5885@gmail.com" class="hero-link">maheshrao5885@gmail.com</a>
         <a href="https://linkedin.com/in/kota-mahesh-rao-ds" class="hero-link" target="_blank">LinkedIn Profile</a>
         <a href="https://github.com/mahesh-kota" class="hero-link" target="_blank">GitHub Portfolio</a>
+        <a href="https://www.agensi.io" class="hero-link" target="_blank">Agensi AI Skills</a>
       </div>
     </div>
   </div>
@@ -203,9 +215,9 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
   </div>
   <div class="about-grid">
     <div class="about-text">
-      <p>I build data-driven solutions rather than waiting for coursework. Currently pursuing a B.Tech in Data Science (CGPA: 8.29) at Amrita Sai Institute of Science & Technology, graduating in 2027.</p>
+      <p>I build production-grade data and AI systems rather than waiting for coursework. Currently pursuing a B.Tech in Data Science (CGPA: 8.29) at Amrita Sai Institute of Science &amp; Technology, graduating in 2027.</p>
       <br>
-      <p>My focus centers on fine-tuning Transformer architectures (NLP), time-series anomaly detection, and creating interactive visualization pipelines. Completed Data Science and Analytics internships with Vodafone Idea (_VOIS for Tech) and Future Interns.</p>
+      <p>My work bridges applied machine learning—fine-tuning Transformer NLP models and isolation-based anomaly detectors—with deterministic analytics engineering, packaging schema-agnostic Python pipelines into reusable AI agent skills on Agensi.</p>
     </div>
     <div class="about-facts">
       <div class="fact-row">
@@ -214,7 +226,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
       </div>
       <div class="fact-row">
         <span class="fact-label">College</span>
-        <span class="fact-value">Amrita Sai Institute of Science & Technology</span>
+        <span class="fact-value">Amrita Sai Institute of Science &amp; Technology</span>
       </div>
       <div class="fact-row">
         <span class="fact-label">Batch</span>
@@ -245,15 +257,60 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
     <h2 class="section-title">Featured Projects</h2>
   </div>
 
+  <div class="project-card featured-suite">
+    <div>
+      <div class="project-num">Project 01 · AI Agent Analytics Suite</div>
+      <div class="project-name">Agensi AI Agent Data Analytics Toolkit</div>
+      <p class="project-desc">Engineered a 3-part deterministic analytics skill suite on Agensi, pairing LLM orchestration with schema-agnostic Python pipelines (Pandas + Matplotlib) to eliminate arithmetic hallucinations, sanitize currency strings, and enforce JSON data-quality guardrails.</p>
+      <ul class="suite-list">
+        <li><strong>Automated Sales &amp; Profit KPI Analyzer:</strong> Auto-maps revenue, cost, and timestamp columns to compute period growth and gross margin drivers.</li>
+        <li><strong>Customer Cohort &amp; Retention Analyzer:</strong> Tracks acquisition-cohort retention decay and renders 300 DPI retention heatmaps and decay curves.</li>
+        <li><strong>RFM Customer Segmentation Analyzer:</strong> Computes tie-broken 1–5 Recency, Frequency, and Monetary scores across 9 lifecycle segments with <code>n &lt; 20</code> sample guardrails.</li>
+      </ul>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">AI Agents</span><span class="tag">RFM &amp; Cohorts</span><span class="tag">JSON Guardrails</span>
+      </div>
+      <div class="project-links-row">
+        <a href="https://www.agensi.io" target="_blank" class="project-link">Explore on Agensi ↗</a>
+        <a href="https://www.linkedin.com/pulse/rfm-customer-segmentation-analyzer-building-lifecycle-mahesh-rao-kota-vadaf/" target="_blank" class="project-link">Read Technical Deep-Dive ↗</a>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="metric-val">3 Skills</div>
+      <div class="metric-label">Published Suite</div>
+    </div>
+  </div>
+
   <div class="project-card">
     <div>
-      <div class="project-num">Project 01</div>
+      <div class="project-num">Project 02 · FinTech NLP &amp; Causality</div>
+      <div class="project-name">FinShield — AI Financial Misinformation Detector</div>
+      <p class="project-desc">Built a 4-stage cross-modal detection system for Indian NSE equities combining fine-tuned MuRIL NLP classification, Granger causality market-impact validation (p=0.004), Isolation Forest anomaly fusion, and SHAP explainability.</p>
+      <div class="project-tags">
+        <span class="tag">Python</span><span class="tag">MuRIL NLP</span><span class="tag">PyTorch</span><span class="tag">SHAP</span><span class="tag">Streamlit</span><span class="tag">FastAPI</span>
+      </div>
+      <div class="project-links-row">
+        <a href="https://github.com/mahesh-kota" target="_blank" class="project-link">View on GitHub ↗</a>
+        <a href="https://finshield-project-y2shew3jwg2qcjf5yizmx7.streamlit.app" target="_blank" class="project-link">Live Dashboard ↗</a>
+      </div>
+    </div>
+    <div class="project-metric">
+      <div class="metric-val">0.88 F1</div>
+      <div class="metric-label">47 NSE Stocks</div>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div>
+      <div class="project-num">Project 03 · Time-Series Anomaly Detection</div>
       <div class="project-name">Nepal Flood Early-Warning System</div>
-      <p class="project-desc">Engineered a time-series anomaly pipeline using dynamic rolling Z-scores and Isolation Forests on stream telemetry. Integrated SHAP explainability and interactive Plotly hydrographs.</p>
+      <p class="project-desc">Engineered a hydrological anomaly pipeline using dynamic rolling Z-scores and Isolation Forests on stream telemetry. Integrated SHAP explainability, unit tests, and interactive Plotly hydrographs.</p>
       <div class="project-tags">
         <span class="tag">Python</span><span class="tag">Isolation Forest</span><span class="tag">SHAP</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Pytest</span>
       </div>
-      <a href="https://github.com/mahesh-kota/nepal-flood-early-warning" target="_blank" class="project-link">View on GitHub ↗</a>
+      <div class="project-links-row">
+        <a href="https://github.com/mahesh-kota/nepal-flood-early-warning" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
     </div>
     <div class="project-metric">
       <div class="metric-val">291 min</div>
@@ -263,29 +320,15 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
 
   <div class="project-card">
     <div>
-      <div class="project-num">Project 02</div>
-      <div class="project-name">FinShield — AI Financial Misinformation Detector</div>
-      <p class="project-desc">Fine-tuned the MuRIL NLP model to flag equity market misinformation across 47 NSE stocks. Proved real market impact using Granger Causality testing (p=0.004).</p>
-      <div class="project-tags">
-        <span class="tag">Python</span><span class="tag">MuRIL NLP</span><span class="tag">PyTorch</span><span class="tag">Streamlit</span><span class="tag">Scikit-learn</span>
-      </div>
-      <a href="https://github.com/mahesh-kota" target="_blank" class="project-link">View on GitHub ↗</a>
-    </div>
-    <div class="project-metric">
-      <div class="metric-val">91.4%</div>
-      <div class="metric-label">Accuracy Score</div>
-    </div>
-  </div>
-
-  <div class="project-card">
-    <div>
-      <div class="project-num">Project 03</div>
+      <div class="project-num">Project 04 · Predictive Regression</div>
       <div class="project-name">House Price Predictor</div>
-      <p class="project-desc">Applied Linear Regression models on Kaggle datasets across 1,460 listings and 79 features. Conducted feature engineering, outlier handling, and cross-validation.</p>
+      <p class="project-desc">Applied regularized linear regression models on Kaggle real-estate datasets across 1,460 listings and 79 features. Executed feature engineering, skew transformations, outlier handling, and cross-validation.</p>
       <div class="project-tags">
         <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Seaborn</span>
       </div>
-      <a href="https://github.com/mahesh-kota/house-price-predictor" target="_blank" class="project-link">View on GitHub ↗</a>
+      <div class="project-links-row">
+        <a href="https://github.com/mahesh-kota/house-price-predictor" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
     </div>
     <div class="project-metric">
       <div class="metric-val">$28.1K</div>
@@ -295,17 +338,19 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
 
   <div class="project-card">
     <div>
-      <div class="project-num">Project 04</div>
+      <div class="project-num">Project 05 · Global Epidemiological BI</div>
       <div class="project-name">COVID-19 Global Data Analysis</div>
-      <p class="project-desc">Analyzed 200K+ rows of pandemic data across 200+ countries. Built interactive Tableau dashboards and Plotly charts mapping outbreak timelines.</p>
+      <p class="project-desc">Processed 200K+ rows of pandemic telemetry across 200+ countries. Built interactive Tableau dashboards and Plotly time-series charts mapping regional outbreak trajectories.</p>
       <div class="project-tags">
         <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">Tableau</span>
       </div>
-      <a href="https://github.com/mahesh-kota/covid-data-analysis" target="_blank" class="project-link">View on GitHub ↗</a>
+      <div class="project-links-row">
+        <a href="https://github.com/mahesh-kota/covid-data-analysis" target="_blank" class="project-link">View on GitHub ↗</a>
+      </div>
     </div>
     <div class="project-metric">
       <div class="metric-val">200+</div>
-      <div class="metric-label">Countries Visualized</div>
+      <div class="metric-label">Countries Tracked</div>
     </div>
   </div>
 </section>
@@ -316,35 +361,35 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
 <section class="skills-section fade-in" id="skills">
   <div class="section-header">
     <span class="section-num">03</span>
-    <h2 class="section-title">Skills & Technologies</h2>
+    <h2 class="section-title">Skills &amp; Technologies</h2>
   </div>
   <div class="skills-grid">
     <div>
-      <div class="skill-group-title">Languages & Libraries</div>
+      <div class="skill-group-title">Data &amp; Backend</div>
       <div class="skill-list">
-        <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Pandas & NumPy</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Scikit-learn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Streamlit</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Pandas &amp; NumPy</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Scikit-learn &amp; PyTorch</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">SQL</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Streamlit &amp; FastAPI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div></div>
       </div>
     </div>
     <div>
-      <div class="skill-group-title">Visualization & BI</div>
+      <div class="skill-group-title">Visualization &amp; BI</div>
       <div class="skill-list">
         <div class="skill-item"><span class="skill-name">Tableau</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Plotly</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Matplotlib / Seaborn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Plotly</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Power BI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Matplotlib / Seaborn</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
       </div>
     </div>
     <div>
       <div class="skill-group-title">Specializations</div>
       <div class="skill-list">
-        <div class="skill-item"><span class="skill-name">Natural Language Processing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Machine Learning & XAI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Exploratory Data Analysis</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></div></div>
-        <div class="skill-item"><span class="skill-name">Git & GitHub</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Analytics Engineering</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Natural Language Processing</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Machine Learning &amp; XAI</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:84%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">AI Agent Tooling</span><div class="skill-bar-wrap"><div class="skill-bar" style="width:86%"></div></div></div>
       </div>
     </div>
   </div>
@@ -363,7 +408,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
     <div>
       <div class="exp-role">Data Analytics Intern</div>
       <div class="exp-company">Vodafone Idea (_VOIS for Tech × Edunet Foundation)</div>
-      <p class="exp-desc">Completed a 4-week industry analytics program focused on data visualization and predictive insights. Executed exploratory analysis on Airbnb hotel booking trends and built the Seasonal Agriculture Performance & Yield Optimization major project using Python, Pandas, and interactive dashboards.</p>
+      <p class="exp-desc">Completed a 4-week industry analytics program focused on data visualization and predictive insights. Executed exploratory analysis on Airbnb hotel booking trends and built the Seasonal Agriculture Performance &amp; Yield Optimization major project analyzing 4,000 multi-region farm records using Python, Pandas, and interactive dashboards.</p>
     </div>
   </div>
   <div class="exp-card">
@@ -371,7 +416,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
     <div>
       <div class="exp-role">Data Science Intern</div>
       <div class="exp-company">Future Interns</div>
-      <p class="exp-desc">Processed complex datasets using Python (Pandas, NumPy) to extract actionable insights. Developed interactive data visualizations with Plotly, built automated data workflows, and earned an official Letter of Recommendation (LOR) for technical execution.</p>
+      <p class="exp-desc">Processed complex datasets using Python (Pandas, NumPy) to extract actionable insights. Developed interactive data visualizations with Plotly, built automated sales and retail analytics workflows, and earned an official Letter of Recommendation (LOR) for technical execution.</p>
     </div>
   </div>
 </section>
@@ -388,7 +433,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
     <div class="edu-year">2023 — 2027</div>
     <div>
       <div class="edu-degree">Bachelor of Technology — Data Science (CSE)</div>
-      <div class="edu-school">Amrita Sai Institute of Science & Technology</div>
+      <div class="edu-school">Amrita Sai Institute of Science &amp; Technology</div>
       <div class="edu-grade">CGPA: 8.29</div>
     </div>
   </div>
@@ -428,7 +473,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
       <div class="cert-icon">🏆</div>
       <div>
         <div class="cert-name">National Data Science Olympiad</div>
-        <div class="cert-issuer">Pinnacle Excellence Conclave (2026)</div>
+        <div class="cert-issuer">SRMIST / Unstop (2026)</div>
       </div>
     </div>
   </div>
@@ -444,7 +489,7 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
   </div>
   <div class="contact-grid">
     <div>
-      <p class="contact-sub">Actively seeking Data Science & ML internship opportunities in Hyderabad, Bangalore, and Vijayawada.</p>
+      <p class="contact-sub">Actively seeking Data Science, Machine Learning &amp; Analytics Engineering internship and full-time opportunities in Hyderabad, Bangalore, and Vijayawada.</p>
     </div>
     <div class="contact-links">
       <a href="mailto:maheshrao5885@gmail.com" class="contact-link">
@@ -468,12 +513,19 @@ footer { border-top: 1px solid var(--rule); padding: 2rem; text-align: center; }
           <div class="contact-link-val">mahesh-kota</div>
         </div>
       </a>
+      <a href="https://www.agensi.io" target="_blank" class="contact-link">
+        <span class="contact-link-icon">🤖</span>
+        <div>
+          <div class="contact-link-label">Agensi</div>
+          <div class="contact-link-val">AI Agent Analytics Skills</div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
 
 <footer>
-  <p class="footer-text">Kota Mahesh Rao &nbsp;·&nbsp; Data Science Portfolio &nbsp;·&nbsp; Amrita Sai Institute '27</p>
+  <p class="footer-text">Kota Mahesh Rao &nbsp;·&nbsp; Data Science &amp; AI Engineering Portfolio &nbsp;·&nbsp; Amrita Sai Institute '27</p>
 </footer>
 
 <script>
@@ -484,6 +536,13 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 
 document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
 </script>
 </body>
 </html>
